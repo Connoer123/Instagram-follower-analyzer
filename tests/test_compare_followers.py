@@ -13,6 +13,13 @@ def relationship(username):
     return {"string_list_data": [{"value": username, "timestamp": 0}]}
 
 
+def title_relationship(username):
+    return {
+        "title": username,
+        "string_list_data": [{"href": f"https://instagram.com/{username}", "timestamp": 0}],
+    }
+
+
 class AnalyzeExportTests(unittest.TestCase):
     def make_zip(self, files):
         temporary_directory = tempfile.TemporaryDirectory()
@@ -64,6 +71,26 @@ class AnalyzeExportTests(unittest.TestCase):
 
         self.assertEqual(followers, {"alice", "bob"})
         self.assertEqual(following, {"alice"})
+
+    def test_reads_username_from_title_in_new_following_format(self):
+        zip_path = self.make_zip(
+            {
+                "connections/followers_and_following/followers_1.json": [
+                    relationship("alice")
+                ],
+                "connections/followers_and_following/following.json": {
+                    "relationships_following": [
+                        title_relationship("alice"),
+                        title_relationship("charlie"),
+                    ]
+                },
+            }
+        )
+
+        followers, following = analyze_export(zip_path)
+
+        self.assertEqual(followers, {"alice"})
+        self.assertEqual(following, {"alice", "charlie"})
 
     def test_reports_missing_json_files(self):
         zip_path = self.make_zip({"profile.json": {}})

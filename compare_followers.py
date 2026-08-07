@@ -57,12 +57,20 @@ def _extract_usernames(entries: Iterable[Any]) -> set[str]:
         string_data = entry.get("string_list_data")
         if not isinstance(string_data, list):
             continue
+        found_value = False
         for item in string_data:
             if not isinstance(item, dict):
                 continue
             value = item.get("value")
             if isinstance(value, str) and value.strip():
                 usernames.add(value.strip())
+                found_value = True
+        # Newer Instagram following exports store the username in ``title``
+        # and omit ``value`` from string_list_data.
+        if not found_value:
+            title = entry.get("title")
+            if isinstance(title, str) and title.strip():
+                usernames.add(title.strip())
     return usernames
 
 
