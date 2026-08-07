@@ -1,4 +1,6 @@
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 import zipfile
@@ -76,6 +78,43 @@ class AnalyzeExportTests(unittest.TestCase):
 
             self.assertEqual(count, 2)
             self.assertEqual(output_path.read_text(encoding="utf-8"), "alice\nZoe\n")
+
+    def test_command_line_run_writes_expected_file(self):
+        zip_path = self.make_zip(
+            {
+                "connections/followers_and_following/followers_1.json": [
+                    relationship("follows_back")
+                ],
+                "connections/followers_and_following/following.json": {
+                    "relationships_following": [
+                        relationship("follows_back"),
+                        relationship("does_not_follow_back"),
+                    ]
+                },
+            }
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            output_path = Path(directory) / "results.txt"
+
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    str(Path(__file__).parents[1] / "compare_followers.py"),
+                    str(zip_path),
+                    "--output",
+                    str(output_path),
+                ],
+                check=False,
+                capture_output=True,
+                text=True,
+            )
+
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("1 accounts do not follow you back", result.stdout)
+            self.assertEqual(
+                output_path.read_text(encoding="utf-8"),
+                "does_not_follow_back\n",
+            )
 
 
 if __name__ == "__main__":

@@ -6,23 +6,26 @@ provides and writes the usernames to a text file. Your export is processed local
 
 ## 1. Request your Instagram export
 
-Instagram moved data downloads into **Accounts Center**, so the old
-`instagram.com/download/request` page may redirect or no longer show the old
-**Some of your information** button.
+Instagram now handles data downloads in **Accounts Center**. The previous direct
+download page and **Some of your information** screen are no longer used.
 
-In Instagram:
+Start from either location:
 
-1. Open **Settings**.
-2. Open **Accounts Center**.
-3. Select **Your information and permissions**.
-4. Select **Export your information**, then **Create export**.
-5. Select the Instagram profile you want to analyze.
-6. Select **Export to device**.
-7. Choose the option to customize/specific information, then select
+- **Instagram mobile app:** Profile → menu (☰) → **Accounts Center**
+- **Instagram website:** **More** → **Settings** → **Accounts Center**
+
+Then:
+
+1. Select **Your information and permissions**.
+2. Select **Export your information**.
+3. Select **Create export**.
+4. Select the Instagram profile you want to analyze, then select **Next**.
+5. Select **Export to device**.
+6. Choose the specific information to export and select
    **Followers and following**. Selecting all information also works but produces
    a much larger download.
-8. Set the date range to **All time** and the format to **JSON**.
-9. Start the export. Download the ZIP when Instagram tells you it is ready.
+7. Set the date range to **All time** and the format to **JSON**.
+8. Select **Start export**. Download the ZIP when Instagram tells you it is ready.
 
 Meta's current instructions are available in the
 [Instagram Help Center](https://www.facebook.com/help/instagram/181231772500920).
