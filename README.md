@@ -1,42 +1,79 @@
-# Instagram-follower-analyzer (Safe ZIP-Based Version)
+# Instagram Follower Analyzer
 
-This script helps you compare your Instagram followers and following without giving your password or logging into any app. All data is handled locally using the ZIP file you download directly from Instagram.
+Find the Instagram accounts you follow that do not follow you back—without giving
+your password to a third-party app. The analyzer reads the ZIP file Instagram
+provides and writes the usernames to a text file. Your export is processed locally.
 
-It gives you a .txt file listing the people you follow who don’t follow you back, so you can clean up your following list safely.
+## 1. Request your Instagram export
 
----
+Instagram moved data downloads into **Accounts Center**, so the old
+`instagram.com/download/request` page may redirect or no longer show the old
+**Some of your information** button.
 
-## Instructions
+In Instagram:
 
-### 1. Get your data from Instagram
+1. Open **Settings**.
+2. Open **Accounts Center**.
+3. Select **Your information and permissions**.
+4. Select **Export your information**, then **Create export**.
+5. Select the Instagram profile you want to analyze.
+6. Select **Export to device**.
+7. Choose the option to customize/specific information, then select
+   **Followers and following**. Selecting all information also works but produces
+   a much larger download.
+8. Set the date range to **All time** and the format to **JSON**.
+9. Start the export. Download the ZIP when Instagram tells you it is ready.
 
-Go to: [https://www.instagram.com/download/request](https://www.instagram.com/download/request)
+Meta's current instructions are available in the
+[Instagram Help Center](https://www.facebook.com/help/instagram/181231772500920).
+Meta may change button names slightly between the mobile app and website.
 
-- Choose **"Some of your information"**
-- Select only **"Following and Followers"**
-- Format: **JSON**
-- Delivery method: **Download to device**
+> Keep the ZIP private. It can contain personal account information. You never
+> need to share your Instagram password or ZIP with this project.
 
----
+## 2. Run the analyzer
 
-### 2. After Instagram sends your data
-- Download the ZIP file to your computer
+Requirements: Python 3.9 or newer. No third-party packages are needed.
 
----
+Download or clone this repository, open a terminal in its folder, and run:
 
-### 3. Run the script
-- Open 'compare_followers.py' in your Python editor 
-- Run the script
+```bash
+python3 compare_followers.py
+```
 
-When prompted, enter the full path to your Instagram ZIP file:
+Paste or type the full path to the downloaded ZIP when prompted. You can also pass
+the path directly:
 
-/Users/yourname/Desktop/instagram-yourname-2025-08-01.zip
+```bash
+python3 compare_followers.py "/Users/yourname/Downloads/instagram-export.zip"
+```
 
-The script will generate a file called:not_following_back.txt
+The analyzer creates `not_following_back.txt` in the current folder. To choose a
+different output location:
 
----
+```bash
+python3 compare_followers.py instagram-export.zip --output results.txt
+```
 
-## Notes
-- Instagram’s data export is not real-time, if you recently followed or unfollowed people, wait a few hours before downloading your ZIP.
-- No password, login, or API is required. Your data stays local and private on your own device.
+The ZIP is read directly and is not permanently extracted. The analyzer supports
+exports containing multiple files such as `followers_1.json`,
+`followers_2.json`, and so on.
 
+## Troubleshooting
+
+- **Could not find `followers_*.json` or `following.json`:** Request a new export,
+  include **Followers and following**, and choose **JSON**, not HTML.
+- **Results look out of date:** Exports are snapshots. Request a new **All time**
+  export after recent follow/unfollow changes have had time to appear.
+- **`python3` is not found:** Install a current version from
+  [python.org](https://www.python.org/downloads/).
+- **The output is empty:** Everyone you follow in that export also follows you
+  back, or the export contains no following entries.
+
+## Run the tests
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+This project is not affiliated with Instagram or Meta.
